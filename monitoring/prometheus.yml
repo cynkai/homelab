@@ -1,6 +1,9 @@
 global:
   scrape_interval: 15s
 
+rule_files:
+  - rules/windows-exporter.yml
+
 scrape_configs:
   - job_name: prometheus
     static_configs:
@@ -8,6 +11,6 @@ scrape_configs:
           - localhost:9090
   - job_name: windows
     static_configs:
-       - targets:
+      - targets:
           - "host.docker.internal:9182"
 

@@ -1,0 +1,66 @@
+rule_files:
+  - ../rules/windows-exporter.yml
+
+evaluation_interval: 15s
+
+tests:
+  - name: exporter recovers before the alert hold time
+    interval: 15s
+    input_series:
+      - series: 'up{job="windows",instance="host.docker.internal:9182"}'
+        values: '1+0x2 0+0x3 1+0x12'
+    alert_rule_test:
+      - eval_time: 90s
+        alertname: WindowsExporterDown
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: WindowsExporterDown
+        exp_alerts: []
+
+  - name: exporter is down for two minutes and then recovers
+    interval: 15s
+    input_series:
+      - series: 'up{job="windows",instance="host.docker.internal:9182"}'
+        values: '1 0+0x10 1'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: WindowsExporterDown
+        exp_alerts: []
+      - eval_time: 2m15s
+        alertname: WindowsExporterDown
+        exp_alerts:
+          - exp_labels:
+              job: windows
+              instance: 'host.docker.internal:9182'
+              severity: warning
+            exp_annotations:
+              summary: 'Windows Exporter is unreachable at host.docker.internal:9182'
+              description: 'Prometheus has failed to scrape this Windows target for at least two minutes.'
+      - eval_time: 2m15s
+        alertname: WindowsExporterScrapeMissing
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: WindowsExporterDown
+        exp_alerts: []
+
+  - name: Prometheus is up but has no Windows scrape series
+    interval: 15s
+    input_series:
+      - series: 'up{job="prometheus",instance="localhost:9090"}'
+        values: '1+0x12'
+    alert_rule_test:
+      - eval_time: 1m45s
+        alertname: WindowsExporterScrapeMissing
+        exp_alerts: []
+      - eval_time: 2m
+        alertname: WindowsExporterScrapeMissing
+        exp_alerts:
+          - exp_labels:
+              job: windows
+              severity: warning
+            exp_annotations:
+              summary: 'No Windows Exporter scrape series'
+              description: 'Prometheus has had no up series for the windows job for at least two minutes.'
+      - eval_time: 2m
+        alertname: WindowsExporterDown
+        exp_alerts: []

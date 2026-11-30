@@ -54,6 +54,25 @@ with `docker compose -f alloy/compose.yaml logs --tail=30 alloy`.
 When stopping the stack, take Alloy and Loki down before the monitoring
 project. Docker can remove the shared network once those containers are gone.
 
+### Windows Exporter scrape health
+
+Open <http://localhost:9090/alerts> to see the two Windows scrape alerts.
+`WindowsExporterDown` fires after Prometheus fails to scrape a target
+continuously for two minutes. `WindowsExporterScrapeMissing` fires after the
+`windows` job has no `up` series for two minutes. Use **Status → Targets** to
+inspect the scrape error or check whether the Windows target is configured.
+These rules show alert state in Prometheus. Sending notifications requires a
+separate Alertmanager configuration.
+
+With `promtool` from the same Prometheus release, verify the configuration
+and replay short outages, sustained outages, recovery, and missing data
+without a Windows host.
+
+```sh
+promtool check config monitoring/prometheus.yml
+promtool test rules monitoring/tests/windows-exporter.test.yml
+```
+
 ## Goal
 
 Build a personal Home Security Operations Center for cloud security,

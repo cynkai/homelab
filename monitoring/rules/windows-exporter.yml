@@ -1,0 +1,21 @@
+groups:
+  - name: windows-exporter
+    interval: 15s
+    rules:
+      - alert: WindowsExporterDown
+        expr: up{job="windows"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Windows Exporter is unreachable at {{ $labels.instance }}'
+          description: 'Prometheus has failed to scrape this Windows target for at least two minutes.'
+
+      - alert: WindowsExporterScrapeMissing
+        expr: absent(up{job="windows"})
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'No Windows Exporter scrape series'
+          description: 'Prometheus has had no up series for the windows job for at least two minutes.'

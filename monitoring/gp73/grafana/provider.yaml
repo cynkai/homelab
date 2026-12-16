@@ -1,0 +1,11 @@
+apiVersion: 1
+providers:
+  - name: GP73
+    orgId: 1
+    folder: GP73
+    folderUid: gp73-lab
+    type: file
+    updateIntervalSeconds: 30
+    allowUiUpdates: false
+    options:
+      path: /etc/grafana/gp73-dashboards

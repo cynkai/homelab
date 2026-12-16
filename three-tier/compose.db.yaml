@@ -1,0 +1,57 @@
+# Apply after compose.yaml and compose.override.yaml, from three-tier/.
+services:
+  app:
+    image: gp73-three-tier-app-db:local
+    build:
+      context: ./app
+      dockerfile: Dockerfile.db
+    networks:
+      frontend: {}
+      backend: {}
+    secrets:
+      - gp73_reader
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18-bookworm
+    environment:
+      POSTGRES_DB: homelab
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/gp73_admin
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+    secrets:
+      - gp73_admin
+      - gp73_reader
+    networks:
+      - backend
+    volumes:
+      - pgdata18:/var/lib/postgresql
+      - type: bind
+        source: ./db/001-gp73.sql
+        target: /docker-entrypoint-initdb.d/001-gp73.sql
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      # The temporary server used during first-time setup has no TCP listener.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "homelab", "-t", "3"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 20s
+    stop_grace_period: 30s
+
+networks:
+  backend:
+    internal: true
+
+volumes:
+  pgdata18: {}
+
+secrets:
+  gp73_admin:
+    file: ../../homelab-local/secrets/gp73-pg18/admin
+  gp73_reader:
+    file: ../../homelab-local/secrets/gp73-pg18/reader

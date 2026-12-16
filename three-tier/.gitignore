@@ -1,0 +1,31 @@
+# Local transfers and desktop metadata
+*.zip
+*.zip.*
+*:Zone.Identifier*
+.DS_Store
+Thumbs.db
+
+# Credentials, database files and local run records
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.dump.*
+*.log
+*.bak
+*.sqlite*
+verified.json
+result.json
+secrets/
+backups/
+logs/
+pgdata*/
+homelab-local/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/

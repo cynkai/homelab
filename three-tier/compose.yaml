@@ -1,0 +1,14 @@
+name: gp73-three-tier
+
+services:
+  web:
+    image: ghcr.io/nginx/nginx-unprivileged:stable-alpine
+    ports:
+      - 127.0.0.1:8080:8080
+    volumes:
+      - ./web/public:/usr/share/nginx/html:ro
+    networks:
+      - frontend
+
+networks:
+  frontend: {}

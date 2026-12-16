@@ -1,0 +1,44 @@
+# Docker Compose reads this file together with the existing compose.yaml.
+# The web container keeps its original loopback port and static document root.
+services:
+  web:
+    depends_on:
+      app:
+        condition: service_healthy
+    volumes:
+      - type: bind
+        source: ./web/api.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+        bind:
+          create_host_path: false
+
+  app:
+    build: ./app
+    networks:
+      - frontend
+    # Only Nginx publishes a host port. app:8000 is an internal endpoint.
+    expose:
+      - "8000"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges=true
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import json
+          from http.client import HTTPConnection
+          conn = HTTPConnection("127.0.0.1", 8000, timeout=2)
+          conn.request("GET", "/api/health")
+          response = conn.getresponse()
+          ok = response.status == 200 and json.load(response)["status"] == "ok"
+          raise SystemExit(0 if ok else 1)
+      interval: 15s
+      timeout: 4s
+      retries: 4
+      start_period: 5s

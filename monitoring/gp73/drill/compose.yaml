@@ -1,0 +1,48 @@
+# Run via run.py. All three DNS names exist only inside the drill network.
+x-common: &common
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges=true"]
+  pull_policy: never
+  pids_limit: 128
+
+services:
+  web:
+    <<: *common
+    image: gp73-three-tier-app-db:local
+    user: "10001:10001"
+    entrypoint: ["python", "-I", "-S", "-B", "-u", "/opt/drill.py", "serve"]
+    command: []
+    volumes:
+      - ./fixture.py:/opt/drill.py:ro
+    tmpfs:
+      - /tmp:size=1m,mode=1777
+    mem_limit: 96m
+
+  blackbox:
+    <<: *common
+    image: prom/blackbox-exporter:v0.30.0
+    command: ["--config.file=/etc/blackbox_exporter/gp73.yml"]
+    user: "65534:65534"
+    volumes:
+      - ../blackbox.yml:/etc/blackbox_exporter/gp73.yml:ro
+    mem_limit: 128m
+
+  prometheus:
+    <<: *common
+    image: prom/prometheus:v3.13.7
+    user: "65534:65534"
+    command:
+      - --config.file=/etc/prometheus/gp73/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    volumes:
+      - ../prometheus:/etc/prometheus/gp73:ro
+    tmpfs:
+      - /prometheus:size=512m,mode=1777
+      - /tmp:size=8m,mode=1777
+    mem_limit: 512m
+    depends_on: [web, blackbox]
+
+networks:
+  default:
+    internal: true

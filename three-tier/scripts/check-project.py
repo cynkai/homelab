@@ -11,7 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
 GROUP = "three-tier/"
-BRANCH = "lab/gp73-three-tier"
+BRANCHES = ("main", "lab/gp73-three-tier")
 FAILURE_ID = "13fad5df0f866a0c1bc77cc0f083869e"
 FILES = set("""
 .gitignore README.md compose.yaml compose.override.yaml compose.db.yaml
@@ -73,8 +73,8 @@ def inventory():
     print(f"three-tier  필수 파일 {len(FILES & present)}/{len(FILES)}  |  미추적 {len(untracked)}개  |  스테이징된 변경 {len(staged)}개")
     print(f"저장소의 다른 경로에 스테이징된 변경  {len(outside)}개")
     issues = []
-    if branch != BRANCH:
-        issues.append("예상 브랜치 " + BRANCH + "와 달라요. 현재 작업 위치를 검토하세요.")
+    if branch not in BRANCHES:
+        issues.append("예상 브랜치는 " + " 또는 ".join(BRANCHES) + "예요. 현재 작업 위치를 검토하세요.")
     if outside:
         issues.append("다른 경로의 스테이징 내역도 다음 커밋에 포함될 수 있어요.")
     if missing:

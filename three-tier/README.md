@@ -39,7 +39,7 @@ python3 scripts/lab.py check
 
 소스, Compose 설정, 초기화 SQL, 점검 스크립트와 결과 요약을 관리한다. 앱 비밀번호, DB 덤프, 전체 로그와 원본 JSON은 `~/homelab-local/`에 둔다. 이 경로가 저장소 바깥에 있는지 확인한다.
 
-`scripts/check-project.py`는 `lab/gp73-three-tier` 브랜치와 프로젝트 파일 목록을 확인한다. 예시 경로의 제외 규칙과 현재 추적 중인 파일을 별도로 살핀다. `--records`는 기존 결과 JSON을 읽으며 실험을 재실행하지 않는다. 점검 자체는 Git 스테이징, 커밋, 푸시를 수행하지 않는다.
+`scripts/check-project.py`는 현재 브랜치가 `main` 또는 `lab/gp73-three-tier`인지와 프로젝트 파일 목록을 확인한다. 예시 경로의 제외 규칙과 현재 추적 중인 파일을 별도로 살핀다. `--records`는 기존 결과 JSON을 읽으며 실험을 재실행하지 않는다. 점검 자체는 Git 스테이징, 커밋, 푸시를 수행하지 않는다.
 
 점검 후 로컬 터미널에서 변경 내용을 검토할 수 있다.
 

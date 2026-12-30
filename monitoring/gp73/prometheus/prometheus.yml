@@ -1,0 +1,41 @@
+global:
+  scrape_interval: 10s
+  scrape_timeout: 8s
+  evaluation_interval: 10s
+
+storage:
+  tsdb:
+    retention:
+      time: 7d
+      size: 1GB
+
+rule_files:
+  - gp73.rules.yml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: blackbox
+    static_configs:
+      - targets: ["blackbox:9115"]
+
+  - job_name: gp73_http
+    metrics_path: /probe
+    static_configs:
+      - targets: ["http://web:8080/"]
+        labels: {endpoint: web, module: gp73_web}
+      - targets: ["http://web:8080/api/health"]
+        labels: {endpoint: app, module: gp73_app}
+      - targets: ["http://web:8080/api/db/health"]
+        labels: {endpoint: db, module: gp73_db}
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [module]
+        target_label: __param_module
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115

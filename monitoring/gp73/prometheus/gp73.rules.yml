@@ -1,0 +1,27 @@
+groups:
+  - name: gp73-http
+    rules:
+      - alert: GP73HttpProbeFailed
+        expr: probe_success{job="gp73_http"} == 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: '{{ $labels.endpoint }} HTTP 점검 실패'
+      - alert: GP73ProbeScrapeFailed
+        expr: up{job="gp73_http"} == 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: '{{ $labels.endpoint }} 점검 결과 수집 실패'
+      - alert: GP73TargetMissing
+        expr: |
+          absent(up{job="gp73_http",endpoint="web"})
+          or absent(up{job="gp73_http",endpoint="app"})
+          or absent(up{job="gp73_http",endpoint="db"})
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: '{{ $labels.endpoint }} 수집 대상 누락'

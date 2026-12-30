@@ -1,0 +1,33 @@
+modules:
+  gp73_web:
+    prober: http
+    timeout: 6s
+    http:
+      method: GET
+      valid_status_codes: [200]
+      preferred_ip_protocol: ip4
+      follow_redirects: false
+      fail_if_body_not_matches_regexp:
+        - 'Web Tier OK'
+  gp73_app:
+    prober: http
+    timeout: 6s
+    http:
+      method: GET
+      valid_status_codes: [200]
+      preferred_ip_protocol: ip4
+      follow_redirects: false
+      fail_if_body_not_matches_regexp:
+        - '"service"[[:space:]]*:[[:space:]]*"fastapi"'
+        - '"status"[[:space:]]*:[[:space:]]*"ok"'
+  gp73_db:
+    prober: http
+    timeout: 6s
+    http:
+      method: GET
+      valid_status_codes: [200]
+      preferred_ip_protocol: ip4
+      follow_redirects: false
+      fail_if_body_not_matches_regexp:
+        - '"message"[[:space:]]*:[[:space:]]*"GP73 DB OK"'
+        - '"status"[[:space:]]*:[[:space:]]*"ok"'

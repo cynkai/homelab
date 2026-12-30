@@ -1,0 +1,1026 @@
+{
+  "id": null,
+  "uid": "gp73-three-tier",
+  "title": "GP73 · 3계층 상태",
+  "description": "Nginx, FastAPI, PostgreSQL 조회 경로를 10초마다 점검합니다.",
+  "tags": [
+    "gp73",
+    "homelab",
+    "http"
+  ],
+  "timezone": "Asia/Seoul",
+  "editable": false,
+  "graphTooltip": 1,
+  "panels": [
+    {
+      "id": 1,
+      "title": "웹  ·  /",
+      "description": "HTTP 200과 응답 본문을 함께 확인한다. 최근 35초 동안 표본이 없으면 수집 확인으로 표시한다.",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gp73-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gp73-prom"
+          },
+          "refId": "A",
+          "expr": "(probe_success{job=\"gp73_http\",endpoint=\"web\"} and (time() - timestamp(probe_success{job=\"gp73_http\",endpoint=\"web\"}) < 35)) or on() vector(-1)",
+          "legendFormat": "웹",
+          "instant": true,
+          "range": false,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "데이터 없음",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "gray"
+              },
+              {
+                "value": 0,
+                "color": "red"
+              },
+              {
+                "value": 1,
+                "color": "green"
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "-1": {
+                  "text": "수집 확인",
+                  "color": "gray",
+                  "index": 0
+                },
+                "0": {
+                  "text": "점검 실패",
+                  "color": "red",
+                  "index": 1
+                },
+                "1": {
+                  "text": "정상",
+                  "color": "green",
+                  "index": 2
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "title": "앱  ·  /api/health",
+      "description": "HTTP 200과 응답 본문을 함께 확인한다. 최근 35초 동안 표본이 없으면 수집 확인으로 표시한다.",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gp73-prom"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gp73-prom"
+          },
+          "refId": "A",
+          "expr": "(probe_success{job=\"gp73_http\",endpoint=\"app\"} and (time() - timestamp(probe_success{job=\"gp73_http\",endpoint=\"app\"}) < 35)) or on() vector(-1)",
+          "legendFormat": "앱",
+          "instant": true,
+          "range": false,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "데이터 없음",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "gray"
+              },
+              {
+                "value": 0,
+                "color": "red"
+              },
+              {
+                "value": 1,
+                "color": "green"
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "-1": {
+                  "text": "수집 확인",
+                  "color": "gray",
+                  "index": 0
+                },
+                "0": {
+                  "text": "점검 실패",
+                  "color": "red",
+                  "index": 1
+                },
+                "1": {
+                  "text": "정상",
+                  "color": "green",
+                  "index": 2
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "title": "DB 조회  ·  /api/db/health",
+      "description": "HTTP 200과 응답 본문을 함께 확인한다. 최근 35초 동안 표본이 없으면 수집 확인으로 표시한다.",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gp73-prom"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gp73-prom"
+          },
+          "refId": "A",
+          "expr": "(probe_success{job=\"gp73_http\",endpoint=\"db\"} and (time() - timestamp(probe_success{job=\"gp73_http\",endpoint=\"db\"}) < 35)) or on() vector(-1)",
+          "legendFormat": "DB 조회",
+          "instant": true,
+          "range": false,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "데이터 없음",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "gray"
+              },
+              {
+                "value": 0,
+                "color": "red"
+              },
+              {
+                "value": 1,
+                "color": "green"
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "-1": {
+                  "text": "수집 확인",
+                  "color": "gray",
+                  "index": 0
+                },
+                "0": {
+                  "text": "점검 실패",
+                  "color": "red",
+                  "index": 1
+                },
+                "1": {
+                  "text": "정상",
+                  "color": "green",
+                  "index": 2
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "title": "웹 HTTP 코드",
+      "description": "DB 요청에서 503이 관측되면 앱이 정상 조회를 확인하지 못했다는 뜻이다. 원인 판단에는 로그가 필요하다.",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gp73-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 8,
+        "h": 3
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gp73-prom"
+          },
+          "refId": "A",
+          "expr": "(probe_http_status_code{job=\"gp73_http\",endpoint=\"web\"} and (time() - timestamp(probe_http_status_code{job=\"gp73_http\",endpoint=\"web\"}) < 35)) or on() vector(-1)",
+          "legendFormat": "웹",
+          "instant": true,
+          "range": false,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "데이터 없음",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "red"
+              },
+              {
+                "value": 200,
+                "color": "green"
+              },
+              {
+                "value": 201,
+                "color": "orange"
+              },
+              {
+                "value": 400,
+                "color": "red"
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "-1": {
+                  "text": "데이터 없음",
+                  "color": "gray",
+                  "index": 0
+                },
+                "0": {
+                  "text": "응답 없음",
+                  "color": "orange",
+                  "index": 1
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "title": "앱 HTTP 코드",
+      "description": "DB 요청에서 503이 관측되면 앱이 정상 조회를 확인하지 못했다는 뜻이다. 원인 판단에는 로그가 필요하다.",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gp73-prom"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 4,
+        "w": 8,
+        "h": 3
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gp73-prom"
+          },
+          "refId": "A",
+          "expr": "(probe_http_status_code{job=\"gp73_http\",endpoint=\"app\"} and (time() - timestamp(probe_http_status_code{job=\"gp73_http\",endpoint=\"app\"}) < 35)) or on() vector(-1)",
+          "legendFormat": "앱",
+          "instant": true,
+          "range": false,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "데이터 없음",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "red"
+              },
+              {
+                "value": 200,
+                "color": "green"
+              },
+              {
+                "value": 201,
+                "color": "orange"
+              },
+              {
+                "value": 400,
+                "color": "red"
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "-1": {
+                  "text": "데이터 없음",
+                  "color": "gray",
+                  "index": 0
+                },
+                "0": {
+                  "text": "응답 없음",
+                  "color": "orange",
+                  "index": 1
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "title": "DB 조회 HTTP 코드",
+      "description": "DB 요청에서 503이 관측되면 앱이 정상 조회를 확인하지 못했다는 뜻이다. 원인 판단에는 로그가 필요하다.",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gp73-prom"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 4,
+        "w": 8,
+        "h": 3
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gp73-prom"
+          },
+          "refId": "A",
+          "expr": "(probe_http_status_code{job=\"gp73_http\",endpoint=\"db\"} and (time() - timestamp(probe_http_status_code{job=\"gp73_http\",endpoint=\"db\"}) < 35)) or on() vector(-1)",
+          "legendFormat": "DB 조회",
+          "instant": true,
+          "range": false,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "데이터 없음",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "red"
+              },
+              {
+                "value": 200,
+                "color": "green"
+              },
+              {
+                "value": 201,
+                "color": "orange"
+              },
+              {
+                "value": 400,
+                "color": "red"
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "-1": {
+                  "text": "데이터 없음",
+                  "color": "gray",
+                  "index": 0
+                },
+                "0": {
+                  "text": "응답 없음",
+                  "color": "orange",
+                  "index": 1
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "title": "경로별 점검 결과",
+      "description": "1은 점검 통과, 0은 점검 실패다. 빈 구간은 수집 상태와 함께 확인한다.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gp73-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gp73-prom"
+          },
+          "refId": "A",
+          "expr": "probe_success{job=\"gp73_http\",endpoint=\"web\"}",
+          "legendFormat": "웹",
+          "instant": false,
+          "range": true,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gp73-prom"
+          },
+          "refId": "B",
+          "expr": "probe_success{job=\"gp73_http\",endpoint=\"app\"}",
+          "legendFormat": "앱",
+          "instant": false,
+          "range": true,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gp73-prom"
+          },
+          "refId": "C",
+          "expr": "probe_success{job=\"gp73_http\",endpoint=\"db\"}",
+          "legendFormat": "DB 조회",
+          "instant": false,
+          "range": true,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "min",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "auto",
+            "pointSize": 4,
+            "spanNulls": false,
+            "axisPlacement": "auto"
+          },
+          "max": 1,
+          "decimals": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "title": "점검에 걸린 시간",
+      "description": "DNS와 HTTP 처리를 포함한 점검 한 건의 시간이다. DB에서 실행한 SQL의 시간과 구분한다.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gp73-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 7,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gp73-prom"
+          },
+          "refId": "A",
+          "expr": "probe_duration_seconds{job=\"gp73_http\",endpoint=\"web\"}",
+          "legendFormat": "웹",
+          "instant": false,
+          "range": true,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gp73-prom"
+          },
+          "refId": "B",
+          "expr": "probe_duration_seconds{job=\"gp73_http\",endpoint=\"app\"}",
+          "legendFormat": "앱",
+          "instant": false,
+          "range": true,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gp73-prom"
+          },
+          "refId": "C",
+          "expr": "probe_duration_seconds{job=\"gp73_http\",endpoint=\"db\"}",
+          "legendFormat": "DB 조회",
+          "instant": false,
+          "range": true,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "min",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "auto",
+            "pointSize": 4,
+            "spanNulls": false,
+            "axisPlacement": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "title": "Prometheus 수집 상태",
+      "description": "1은 Blackbox Exporter에서 점검 결과를 받았다는 뜻이다. DB가 503을 응답해도 1일 수 있다.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gp73-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gp73-prom"
+          },
+          "refId": "A",
+          "expr": "up{job=\"gp73_http\",endpoint=\"web\"}",
+          "legendFormat": "웹",
+          "instant": false,
+          "range": true,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gp73-prom"
+          },
+          "refId": "B",
+          "expr": "up{job=\"gp73_http\",endpoint=\"app\"}",
+          "legendFormat": "앱",
+          "instant": false,
+          "range": true,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gp73-prom"
+          },
+          "refId": "C",
+          "expr": "up{job=\"gp73_http\",endpoint=\"db\"}",
+          "legendFormat": "DB 조회",
+          "instant": false,
+          "range": true,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "min",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "auto",
+            "pointSize": 4,
+            "spanNulls": false,
+            "axisPlacement": "auto"
+          },
+          "max": 1,
+          "decimals": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "10s",
+      "30s",
+      "1m",
+      "5m"
+    ]
+  },
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "version": 1,
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  },
+  "links": []
+}

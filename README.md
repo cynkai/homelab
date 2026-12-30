@@ -28,6 +28,18 @@ Docker -> Portainer
 Remote Access:
 MacBook -> Tailscale -> MSI GP73 HomeLab Server
 
+## GP73 three-tier lab
+
+Nginx, FastAPI and PostgreSQL 18 run in separate containers, and only Nginx has a
+host port. With the database stopped, the page and the app still answered 200 while
+the database check returned 503. Blackbox Exporter checks the three paths, and a
+drill lets the alert fire and clear.
+
+- [Architecture and results (Korean)](three-tier/docs/11-6-report.md)
+- [Run the service (Korean)](three-tier/README.md)
+- [Monitoring and alerts (Korean)](monitoring/gp73/README.md)
+- [Alert drill (Korean)](monitoring/gp73/drill/README.md)
+
 ## Start and check telemetry
 
 Run these commands from the repository root with Docker Desktop running.

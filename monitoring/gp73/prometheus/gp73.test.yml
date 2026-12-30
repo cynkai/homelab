@@ -1,0 +1,38 @@
+rule_files:
+  - gp73.rules.yml
+evaluation_interval: 10s
+tests:
+  - name: HTTP 503 with a healthy scrape
+    interval: 10s
+    input_series:
+      - series: 'probe_success{job="gp73_http",endpoint="db"}'
+        values: '1 0 0 0 0 1'
+      - series: 'up{job="gp73_http",endpoint="db"}'
+        values: '1 1 1 1 1 1'
+    alert_rule_test:
+      - {eval_time: 30s, alertname: GP73HttpProbeFailed, exp_alerts: []}
+      - eval_time: 40s
+        alertname: GP73HttpProbeFailed
+        exp_alerts:
+          - exp_labels: {job: gp73_http, endpoint: db, severity: warning}
+            exp_annotations: {summary: 'db HTTP 점검 실패'}
+      - {eval_time: 40s, alertname: GP73ProbeScrapeFailed, exp_alerts: []}
+      - {eval_time: 50s, alertname: GP73HttpProbeFailed, exp_alerts: []}
+  - name: Scrape failure and missing target
+    interval: 10s
+    input_series:
+      - series: 'up{job="gp73_http",endpoint="web"}'
+        values: '1 1 1 1 1 1 1 1'
+      - series: 'up{job="gp73_http",endpoint="app"}'
+        values: '0 0 0 0 0 0 0 0'
+    alert_rule_test:
+      - eval_time: 40s
+        alertname: GP73ProbeScrapeFailed
+        exp_alerts:
+          - exp_labels: {job: gp73_http, endpoint: app, severity: warning}
+            exp_annotations: {summary: 'app 점검 결과 수집 실패'}
+      - eval_time: 70s
+        alertname: GP73TargetMissing
+        exp_alerts:
+          - exp_labels: {job: gp73_http, endpoint: db, severity: warning}
+            exp_annotations: {summary: 'db 수집 대상 누락'}
